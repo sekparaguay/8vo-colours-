@@ -1,0 +1,181 @@
+body{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url("fondo2.jpeg");
+    background-size: cover;
+    background-position: below;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 0;
+    color: rgb(100, 75, 41);
+    text-align: center;
+}
+
+#logoContainer {
+    width: 100%;
+    text-align: center;
+    padding: 10px 20px;
+    box-sizing: border-box;
+
+}
+
+#logo {
+    width: 270px;
+    height: auto;
+    
+}
+
+main{
+    padding: 20px;
+
+}
+
+h1{
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+p{
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#temporizador{
+    font-size: 24px;
+    color: #ff0000;
+    margin-bottom: 20px;
+}
+#coloresContainer {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.colorBox {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    border: 3px solid #333;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+button{
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    background-color: #28ba65;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover {
+    background-color: rgb(19, 156, 219);
+
+}
+
+#pantalla-inicio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to bottom, #0a7eccff, #2ecc71);
+    color: rgb(94, 26, 26);
+    text-align: center;
+    padding: 20px;
+
+}
+
+#pantalla-inicio h1 {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 10px;
+    background-color: #ce437f;
+    color: rgb(47, 0, 51);
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#pantalla-inicio button:hover {
+    background-color: #e0b90f;
+}
+
+@media (max-width: 768px) {
+    #logo {
+    width: 100px;
+    }
+    h1 {
+        font-size: 28px;
+    }
+    p {
+        font-size: 16px;
+    }
+    .colorBox {
+        width: 100px;
+    }
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px){
+    #logo {
+        width: 80px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    p {
+        font-size: 14px;
+    }
+    .colorBox{
+        width: 80px;
+        height: 80px;
+    }
+    button {
+        padding: 8px 16px;
+        font-size: 14px;
+
+    }
+    #colores-container {
+        gap: 15px;
+    }
+}
+
+#volverInicio{
+    padding: 12px 25px;
+    font-size: 18px;
+  border-radius: 12px;
+  border: none;
+  background-color: #2ecc71;
+  color: rgb(4, 87, 48);
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+#volverInicio:hover {
+    background-color: rgb(19, 156, 219);
+}
+
+@media (max-width: 768px) {
+  #volverInicio {
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  #volverInicio {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+}
+
+button, input, select, textarea {
+  touch-action: manipulation;
+}
+

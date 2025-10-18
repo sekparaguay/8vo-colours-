@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🎨 Dinámica de Colores</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ==========================
+       Pantalla de inicio
+       ========================== */
+    #pantalla-inicio {
+      display: flex; /* Usamos flexbox para centrar vertical y horizontalmente */
+      flex-direction: column; /* Los elementos dentro van en columna */
+      justify-content: center; /* Centra verticalmente */
+      align-items: center;     /* Centra horizontalmente */
+      height: 100vh;           /* Ocupa toda la altura de la pantalla */
+      background: linear-gradient(to bottom, rgba(73, 12, 187, 0.942), #cc482e); /* Fondo degradado */
+      color: rgb(198, 174, 142);
+      text-align: center;
+      padding: 20px;
+    }
+
+    #pantalla-inicio h1 {
+      font-size: 2em; /* Tamaño de letra grande para título */
+      margin-bottom: 20px;
+    }
+
+    #pantalla-inicio button {
+      padding: 15px 30px; /* Espaciado interno del botón */
+      font-size: 1.2em;   /* Tamaño de letra del botón */
+      border: none;       /* Sin borde */
+      border-radius: 10px; /* Bordes redondeados */
+      background-color: #2ecc71; /* Color de fondo del botón */
+      color: rgb(4, 87, 48);        /* Color del texto */
+      cursor: pointer;    /* Cambia el cursor al pasar por encima */
+      transition: background-color 0.3s ease; /* Efecto al pasar el mouse */
+    }
+
+    #pantalla-inicio button:hover {
+      background-color: rgb(19, 156, 219); /* Cambia el color al pasar el mouse */
+    }
+
+    /* ==========================
+       Trivia oculta inicialmente
+       ========================== */
+    #trivia {
+      display: none; /* Se oculta al inicio hasta presionar "Iniciar" */
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================
+       Pantalla de inicio
+       ========================== -->
+  <div id="pantalla-inicio">
+    <h1>🧠𝚆𝚎𝚕𝚌𝚘𝚖𝚎 𝚝𝚘 𝚝𝚑𝚎 𝙼𝚞𝚜𝚎𝚞𝚖 𝚘𝚏 𝚝𝚑𝚎 𝙼𝚒𝚗𝚍🧠</h1>
+    <p>🎨𝚃𝚎𝚜𝚝 𝚢𝚘𝚞 𝚌𝚘𝚕𝚘𝚛 𝚔𝚗𝚘𝚠𝚕𝚎𝚍𝚐𝚎🎨</p>
+    <!-- Botón para iniciar la trivia -->
+    <button id="iniciar-btn">Start Trivia</button>
+  </div>
+
+  <!-- ==========================
+       Trivia existente
+       ========================== -->
+  <div id="trivia">
+    <!-- Logo del colegio alineado a la izquierda -->
+    <div id="logoContainer">
+      <img src="logo.png" alt="Logo del Colegio" id="logo">
+    </div>
+
+    <h1>🧠𝙼𝚞𝚜𝚎𝚞𝚖 𝚘𝚏 𝚝𝚑𝚎 𝙼𝚒𝚗𝚍🧠</h1>
+    <h1>🎨𝚁𝚊𝚗𝚍𝚘𝚖 𝚌𝚘𝚕𝚘𝚛𝚜🎨</h1>
+    <p>𝙾𝚋𝚜𝚎𝚛𝚟𝚎 𝚝𝚑𝚎 𝚌𝚘𝚕𝚘𝚞𝚛𝚜 𝚊𝚗𝚍 𝚊𝚜𝚜𝚎𝚖𝚋𝚕𝚎 𝚝𝚑𝚎 𝚜𝚎𝚚𝚞𝚎𝚗𝚌𝚎.𝚈𝚘𝚞 𝚑𝚊𝚟𝚎 <b>5 𝚜𝚎𝚌𝚘𝚗𝚍𝚜</b> 𝚝𝚘 𝚖𝚎𝚖𝚘𝚛𝚒𝚣𝚎 𝚒𝚝</p>
+
+    <!-- Temporizador para la dinámica -->
+    <div id="temporizador">⏳ Time: 0</div>
+    <!-- Contenedor donde se generan los colores -->
+    <div id="coloresContainer"></div>
+    <!-- Botón para generar nueva secuencia de colores -->
+    <button id="generar">🔄ɢᴇɴᴇʀᴀᴛᴇ ᴄᴏʟᴏᴜʀꜱ</button>
+    
+    <!-- 🔹 Botón para volver a la pantalla de inicio -->
+    <button id="volverInicio">🏠ꜱᴛᴀʀᴛ ᴀɢᴀɪɴ</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // ==========================
+    // Funcionalidad de pantalla de inicio
+    // ==========================
+
+    // Seleccionamos el div de la pantalla de inicio
+    const pantallaInicio = document.getElementById('pantalla-inicio');
+
+    // Seleccionamos el div de la trivia
+    const trivia = document.getElementById('trivia');
+
+    // Seleccionamos el botón de iniciar
+    const iniciarBtn = document.getElementById('iniciar-btn');
+
+    // Evento que se ejecuta al hacer click en el botón "Iniciar Trivia"
+    iniciarBtn.addEventListener('click', () => {
+      pantallaInicio.style.display = 'none'; // Oculta la pantalla de inicio
+      trivia.style.display = 'block';        // Muestra la trivia
+    });
+
+    // ==========================
+    // Funcionalidad botón "Comenzar de nuevo"
+    // ==========================
+
+    // 🔹 Seleccionamos el botón "Comenzar de nuevo"
+    const volverInicioBtn = document.getElementById('volverInicio');
+
+    // 🔹 Evento que se ejecuta al presionar el botón
+    volverInicioBtn.addEventListener('click', () => {
+      trivia.style.display = 'none';        // Oculta la trivia
+      pantallaInicio.style.display = 'flex'; // Muestra la pantalla de inicio
+      // 🔹 Reinicia temporizador y limpia los colores
+      document.getElementById('temporizador').textContent = "⏳ Tiempo: 0";
+      document.getElementById('coloresContainer').innerHTML = "";
+    });
+  </script>
+</body>
+</html>
